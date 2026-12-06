@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Demian Montano Ochoa",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledRojo", "top": -40, "left": 230, "attrs": { "color": "red", "label": "ROJO" } },
+    { "type": "wokwi-led", "id": "ledAmarillo", "top": 20, "left": 230, "attrs": { "color": "yellow", "label": "AMARILLO" } },
+    { "type": "wokwi-led", "id": "ledVerde", "top": 80, "left": 230, "attrs": { "color": "green", "label": "VERDE" } },
+    { "type": "wokwi-led", "id": "ledPeaton", "top": 150, "left": 230, "attrs": { "color": "blue", "label": "PEATON" } },
+    { "type": "wokwi-resistor", "id": "rRojo", "top": -20, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rAmarillo", "top": 40, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rVerde", "top": 100, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rPeaton", "top": 170, "left": 140, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:25", "rRojo:1", "red", [ "h0" ] ],
+    [ "rRojo:2", "ledRojo:A", "red", [ "h0" ] ],
+    [ "ledRojo:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:26", "rAmarillo:1", "gold", [ "h0" ] ],
+    [ "rAmarillo:2", "ledAmarillo:A", "gold", [ "h0" ] ],
+    [ "ledAmarillo:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:27", "rVerde:1", "green", [ "h0" ] ],
+    [ "rVerde:2", "ledVerde:A", "green", [ "h0" ] ],
+    [ "ledVerde:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:14", "rPeaton:1", "blue", [ "h0" ] ],
+    [ "rPeaton:2", "ledPeaton:A", "blue", [ "h0" ] ],
+    [ "ledPeaton:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}
